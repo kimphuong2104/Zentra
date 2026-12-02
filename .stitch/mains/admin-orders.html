@@ -1,0 +1,86 @@
+<main class="flex-1 p-6 lg:p-8 flex flex-col gap-6">
+    <header>
+      <h1 class="font-headline text-headline-lg text-foreground">Quản lý đơn hàng &amp; Xuất kho IMEI</h1>
+      <p class="font-body text-body-md text-muted-foreground">Lọc theo trạng thái thanh toán, duyệt đơn và gán mã IMEI/Serial từng thiết bị</p>
+    </header>
+
+    <!-- Filters -->
+    <div class="bg-card border border-border rounded-xl p-4 flex flex-wrap items-center gap-3">
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Thanh toán: Tất cả</option>
+        <option>Đã thanh toán VietQR</option>
+        <option>COD chưa thu tiền</option>
+      </select>
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Giao vận: Tất cả</option>
+        <option>Chờ duyệt &amp; Gán IMEI</option>
+        <option>Đang giao hỏa tốc</option>
+        <option>Hoàn thành</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <!-- Orders Table -->
+      <section class="xl:col-span-7 bg-card border border-border rounded-xl overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-border font-label text-label-md text-muted-foreground">
+              <th class="p-4">Mã đơn</th>
+              <th class="p-4">Khách hàng</th>
+              <th class="p-4">Thanh toán</th>
+              <th class="p-4">Tổng tiền</th>
+              <th class="p-4">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-body text-body-sm">
+            <tr class="bg-primary-container/30 cursor-pointer">
+              <td class="p-4 font-bold tabular-nums">#SD-2026-8842</td>
+              <td class="p-4">Nguyễn Minh Tuấn</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">VietQR Đã nhận</span></td>
+              <td class="p-4 font-bold text-on-accent-container tabular-nums">60.980.000₫</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Chờ gán IMEI</span></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low cursor-pointer">
+              <td class="p-4 font-bold tabular-nums">#SD-2026-8841</td>
+              <td class="p-4">Trần Quốc Bảo</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded-full bg-surface-container text-foreground font-label text-label-sm">COD</span></td>
+              <td class="p-4 font-bold text-on-accent-container tabular-nums">31.990.000₫</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Đang giao</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Order Detail & IMEI Assignment Panel -->
+      <section class="xl:col-span-5 bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-border pb-3">
+          <h2 class="font-headline text-headline-md text-foreground tabular-nums">Đơn #SD-2026-8842</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Chờ xuất kho</span>
+        </div>
+        <div class="font-body text-body-sm flex flex-col gap-1">
+          <span class="font-semibold text-foreground">Khách: Nguyễn Minh Tuấn • 0908 456 789</span>
+          <span class="text-muted-foreground">128 Nguyễn Huệ, Q.1, TP.HCM • Giao hỏa tốc 2h</span>
+        </div>
+
+        <div class="p-4 rounded-lg bg-surface-container-low border border-border flex flex-col gap-3">
+          <span class="font-title text-title-md text-foreground">Gán mã IMEI / Serial xuất kho</span>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-muted-foreground">1. MacBook Pro 14 M4 Pro (24GB/512GB)</span>
+            <input type="text" value="C02ZN1X9MD6R" class="rounded-md bg-card border border-border px-3 py-2 font-body text-body-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-muted-foreground">2. Apple AirPods Max USB-C (Sage)</span>
+            <input type="text" value="H04LM992P10K" class="rounded-md bg-card border border-border px-3 py-2 font-body text-body-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-muted-foreground">Mã vận đơn đối tác (GHN / Ahamove)</span>
+            <input type="text" placeholder="VD: AHA-992014" value="AHA-992014" class="rounded-md bg-card border border-border px-3 py-2 font-body text-body-sm tabular-nums">
+          </label>
+        </div>
+
+        <button type="button" class="w-full py-3 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer hover:bg-secondary">
+          Duyệt đơn, Kích hoạt bảo hành &amp; Giao vận
+        </button>
+      </section>
+    </div>
+  </main>

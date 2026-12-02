@@ -1,0 +1,105 @@
+<main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Checkout Form -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <!-- 1. Shipping Address -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+          <h1 class="font-headline text-headline-md text-foreground">1. Địa chỉ nhận hàng</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-foreground">Họ và tên</span>
+              <input type="text" value="Nguyễn Minh Tuấn" class="rounded-md bg-surface-container-low border border-border px-3.5 py-2.5 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-foreground">Số điện thoại</span>
+              <input type="tel" value="0908 456 789" class="rounded-md bg-surface-container-low border border-border px-3.5 py-2.5 font-body text-body-md tabular-nums">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-foreground">Địa chỉ chi tiết</span>
+            <input type="text" value="128 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh" class="rounded-md bg-surface-container-low border border-border px-3.5 py-2.5 font-body text-body-md">
+          </label>
+        </section>
+
+        <!-- 2. Shipping Method -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-md text-foreground">2. Phương thức vận chuyển</h2>
+          <label class="flex items-center justify-between p-4 rounded-lg border-2 border-primary bg-primary-container/40 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="shipping" checked class="text-foreground focus:ring-ring">
+              <div>
+                <p class="font-title text-title-md text-foreground">Giao hỏa tốc 2 giờ (Nội thành)</p>
+                <p class="font-body text-body-sm text-muted-foreground">Kỹ thuật viên hỗ trợ cài đặt &amp; kiểm tra ngoại quan tại chỗ</p>
+              </div>
+            </div>
+            <span class="font-label text-label-md text-foreground">Miễn phí</span>
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-lg border border-border bg-surface-container-low cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="shipping" class="text-foreground focus:ring-ring">
+              <div>
+                <p class="font-title text-title-md text-foreground">Chuyển phát nhanh tiêu chuẩn (1–2 ngày)</p>
+                <p class="font-body text-body-sm text-muted-foreground">Đóng gói chống sốc 3 lớp, bảo hiểm 100% giá trị máy</p>
+              </div>
+            </div>
+            <span class="font-label text-label-md text-foreground">Miễn phí</span>
+          </label>
+        </section>
+
+        <!-- 3. Payment Method -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-md text-foreground">3. Phương thức thanh toán</h2>
+          <label class="flex items-center gap-3 p-4 rounded-lg border-2 border-primary bg-primary-container/40 cursor-pointer">
+            <input type="radio" name="payment" checked class="text-foreground focus:ring-ring">
+            <span class="material-symbols-outlined text-[24px] text-foreground">qr_code_2</span>
+            <div>
+              <p class="font-title text-title-md text-foreground">Chuyển khoản VietQR Tự động (Xác nhận tức thì)</p>
+              <p class="font-body text-body-sm text-muted-foreground">Quét mã QR ngân hàng, hệ thống tự động đối soát trong 5 giây</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-4 rounded-lg border border-border bg-surface-container-low cursor-pointer">
+            <input type="radio" name="payment" class="text-foreground focus:ring-ring">
+            <span class="material-symbols-outlined text-[24px] text-muted-foreground">payments</span>
+            <div>
+              <p class="font-title text-title-md text-foreground">Thanh toán khi nhận hàng (COD)</p>
+              <p class="font-body text-body-sm text-muted-foreground">Kiểm tra seal hộp trước khi thanh toán</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-3 p-4 rounded-lg border border-border bg-surface-container-low cursor-pointer">
+            <input type="radio" name="payment" class="text-foreground focus:ring-ring">
+            <span class="material-symbols-outlined text-[24px] text-muted-foreground">credit_card</span>
+            <div>
+              <p class="font-title text-title-md text-foreground">Thẻ tín dụng / Ví MoMo / ZaloPay</p>
+              <p class="font-body text-body-sm text-muted-foreground">Hỗ trợ trả góp 0% lãi suất qua thẻ Visa/Mastercard</p>
+            </div>
+          </label>
+        </section>
+      </div>
+
+      <!-- Right Order Summary -->
+      <aside class="lg:col-span-5 bg-card border border-border rounded-xl p-6 flex flex-col gap-4 sticky top-6">
+        <h2 class="font-headline text-headline-md text-foreground">Đơn hàng (2 sản phẩm)</h2>
+        <div class="flex flex-col gap-3 border-b border-border pb-4 font-body text-body-sm">
+          <div class="flex justify-between gap-2">
+            <span>1x MacBook Pro 14 M4 Pro (24GB/512GB)</span>
+            <span class="tabular-nums font-semibold">49.990.000₫</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span>1x Apple AirPods Max USB-C (Sage)</span>
+            <span class="tabular-nums font-semibold">12.490.000₫</span>
+          </div>
+          <div class="flex justify-between gap-2 text-foreground">
+            <span>Voucher TECH2026</span>
+            <span class="tabular-nums font-semibold">-1.500.000₫</span>
+          </div>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-title text-title-lg text-foreground">Tổng thanh toán</span>
+          <span class="font-headline text-headline-lg text-on-accent-container tabular-nums">60.980.000₫</span>
+        </div>
+        <button id="placeOrderBtn" type="button" class="w-full py-3.5 px-6 rounded-md bg-accent text-on-accent font-label text-label-lg cursor-pointer hover:bg-accent-container transition-colors">
+          Đặt hàng &amp; Tạo mã VietQR (60.980.000₫)
+        </button>
+      </aside>
+    </div>
+  </main>

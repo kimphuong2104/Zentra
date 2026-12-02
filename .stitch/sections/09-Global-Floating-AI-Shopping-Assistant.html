@@ -1,0 +1,60 @@
+<!-- Global Floating AI Shopping Assistant -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div id="aiDrawer" class="hidden w-80 sm:w-96 bg-card border border-border rounded-xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-primary text-on-primary px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+          <span class="font-title text-title-md">Trợ lý AI Chọn Máy</span>
+        </div>
+        <button id="closeAiBtn" type="button" aria-label="Đóng trợ lý AI" class="p-1 rounded hover:bg-secondary cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col gap-3 max-h-72 overflow-y-auto bg-surface-container-low">
+        <div class="bg-card border border-border rounded-lg p-3 text-body-sm text-foreground">
+          Chào bạn! Bạn đang tìm Laptop hay Điện thoại trong tầm giá nào? Mình có thể so sánh cấu hình hoặc kiểm tra tồn kho tại chi nhánh gần nhất.
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm cursor-pointer">Laptop code 30–40 triệu</button>
+          <button type="button" class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm cursor-pointer">So sánh S25 Ultra vs 16 Pro Max</button>
+        </div>
+      </div>
+      <div class="p-3 border-t border-border bg-card flex items-center gap-2">
+        <input type="text" placeholder="Hỏi AI về cấu hình, tồn kho..." class="flex-1 px-3 py-2 rounded-md bg-surface-container-low border border-border font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-ring">
+        <button type="button" aria-label="Gửi tin nhắn" class="p-2 rounded-md bg-accent text-on-accent cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </div>
+    </div>
+    <button id="openAiBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-accent text-on-accent shadow-lg font-label text-label-lg cursor-pointer hover:bg-accent-container transition-transform duration-state-change hover:scale-105">
+      <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+      <span>Tư vấn AI</span>
+    </button>
+  </div>
+
+</div>
+<script>
+  const megaBtn = document.getElementById('megaMenuBtn');
+  const megaPanel = document.getElementById('megaMenuPanel');
+  if (megaBtn && megaPanel) {
+    megaBtn.addEventListener('click', () => megaPanel.classList.toggle('hidden'));
+  }
+  const searchInput = document.getElementById('globalSearchInput');
+  const searchAuto = document.getElementById('searchAutocomplete');
+  if (searchInput && searchAuto) {
+    searchInput.addEventListener('focus', () => searchAuto.classList.remove('hidden'));
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchAuto.contains(e.target)) {
+        searchAuto.classList.add('hidden');
+      }
+    });
+  }
+  const openAi = document.getElementById('openAiBtn');
+  const closeAi = document.getElementById('closeAiBtn');
+  const aiDrawer = document.getElementById('aiDrawer');
+  if (openAi && aiDrawer) openAi.addEventListener('click', () => aiDrawer.classList.toggle('hidden'));
+  if (closeAi && aiDrawer) closeAi.addEventListener('click', () => aiDrawer.classList.add('hidden'));
+</script>
+
+
+</body></html>

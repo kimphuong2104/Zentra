@@ -1,0 +1,88 @@
+<!-- Global Header & Mega Menu -->
+  <header class="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+      <a href="TrangChu.html" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">devices</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-foreground leading-none" data-design-text-token="headline-sm">SmartDevices</span>
+          <span class="font-label text-label-sm text-muted-foreground" data-design-text-token="label-sm">CHÍNH HÃNG • GIÁ TỐT</span>
+        </div>
+      </a>
+
+      <!-- Hierarchical Category Mega Menu Trigger -->
+      <div class="relative hidden lg:block">
+        <button id="megaMenuBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-container-low border border-border text-foreground font-label text-label-lg cursor-pointer hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+          <span data-design-text-token="label-lg">Danh mục</span>
+          <span class="material-symbols-outlined text-[18px]">expand_more</span>
+        </button>
+        <div id="megaMenuPanel" class="hidden absolute left-0 top-full mt-2 w-[640px] bg-card border border-border rounded-lg shadow-xl p-6 grid grid-cols-3 gap-6 z-50">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-foreground uppercase" data-design-text-token="label-md">Laptop &amp; MacBook</span>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">MacBook Pro / Air M4</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Laptop Gaming RTX 4070</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Ultrabook Văn phòng</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-foreground uppercase" data-design-text-token="label-md">Điện thoại &amp; Tablet</span>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">iPhone 16 Series</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Samsung Galaxy S25 Ultra</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">iPad Pro M4 OLED</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-foreground uppercase" data-design-text-token="label-md">Phụ kiện &amp; Âm thanh</span>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Tai nghe chống ồn</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Sạc nhanh GaN &amp; Cáp</a>
+            <a href="../storefront-products/DanhSachSanPham.html" class="font-body text-body-md text-foreground hover:text-primary cursor-pointer">Chuột &amp; Bàn phím cơ</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autocomplete Search Bar -->
+      <div class="relative flex-1 max-w-xl">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-muted-foreground absolute left-3.5 pointer-events-none">search</span>
+          <input id="globalSearchInput" type="search" placeholder="Tìm MacBook M4, iPhone 16 Pro, laptop lập trình..." class="w-full pl-11 pr-24 py-2.5 rounded-md bg-surface-container-low border border-border font-body text-body-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary">
+          <a href="../storefront-products/DanhSachSanPham.html" class="absolute right-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md cursor-pointer hover:bg-secondary transition-colors duration-state-change">Tìm</a>
+        </div>
+        <!-- Live Autocomplete Dropdown -->
+        <div id="searchAutocomplete" class="hidden absolute left-0 right-0 top-full mt-2 bg-card border border-border rounded-lg shadow-xl p-3 z-50 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-muted-foreground px-2">GỢI Ý SẢN PHẨM</span>
+          <a href="../storefront-product-detail/ChiTietSanPham.html" class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container-low cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaV4wR8yS5dS_GcBJ_wXhnaDs0pVUobq8cD5NKC40jEz4_W0br9lQqvWuklEs3zTHO5zxrLstDevWi1guby3gqomgQwH0RGSovWtiuBTwtMsH4VFR7Va4s2S6owjkhMPc3G1FnAeVvf1_i3uuycgVGRwCV-SLkxduVI3DlQ81GN9RzjtkQHX94GUKeVoD04OLFPxixHlZHNUM66hIsp0wKgofVtVPfnrrHqRANz76HWWDIe5GNdkJal-f006CjfIEx5SF8" alt="MacBook Pro 14 M4 Pro" class="w-12 h-12 rounded object-cover border border-border" data-stitch-original-src="29d7f1edb8c0fa84===../../images/prod_macbook_pro.jpg">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-foreground truncate">MacBook Pro 14 M4 Pro (24GB/512GB)</p>
+              <p class="font-body text-body-sm text-muted-foreground">Chip M4 Pro 12-core • Màn Liquid Retina XDR</p>
+            </div>
+            <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">49.990.000₫</span>
+          </a>
+          <a href="../storefront-product-detail/ChiTietSanPham.html" class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container-low cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9a1SCP_0hgAbmvmMgFHNroBDh5TWmCXxE5cUVL1jYrA0AhD6z2F9rAkJCOdjXWd5o6Etg1HJ3_YLLLJCAlcFillgdIycHZVBCMQ9xOpANx6gxZXpb9vCcFuEBv_brqX-NOim1C3LRxh38n8iySZn4xNllXtTqaN6AOCj7F3D8YljkwvVD7NrJeGF83bpEHFqLZ0kBZs8IZqytr3xSRrtlZwZcveNcTElH18vAhHttocIFOTmSDTSrdvSpI6AR_Z6w3fV2NpQ" alt="iPhone 16 Pro Max" class="w-12 h-12 rounded object-cover border border-border" data-stitch-original-src="1bd58c0e033eaa0f===../../images/prod_iphone_16_pro.jpg">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-foreground truncate">iPhone 16 Pro Max 256GB Titan Sa Mạc</p>
+              <p class="font-body text-body-sm text-muted-foreground">A18 Pro • Camera 48MP Fusion</p>
+            </div>
+            <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">33.490.000₫</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../storefront-account/TaiKhoanCaNhan.html" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-md border border-border bg-card text-foreground font-label text-label-md hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+          <span data-design-text-token="label-md">Tài khoản</span>
+        </a>
+        <a href="../storefront-cart/GioHang.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-secondary-container cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Giỏ hàng</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    

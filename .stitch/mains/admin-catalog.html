@@ -1,0 +1,69 @@
+<main class="flex-1 p-6 lg:p-8 flex flex-col gap-8">
+    <header>
+      <h1 class="font-headline text-headline-lg text-foreground">Danh mục, Thương hiệu &amp; Mã khuyến mãi</h1>
+      <p class="font-body text-body-md text-muted-foreground">Cấu hình phân cấp danh mục thiết bị, đối tác chính hãng và phát hành Voucher</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <!-- Categories & Brands -->
+      <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-foreground">Danh mục &amp; Thương hiệu</h2>
+          <button type="button" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm cursor-pointer">+ Thêm danh mục</button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-foreground">Laptop &amp; MacBook</p>
+              <p class="font-body text-body-sm text-muted-foreground">Slug: /laptop • 124 sản phẩm</p>
+            </div>
+            <button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm cursor-pointer">Sửa</button>
+          </div>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-foreground">Điện thoại Flagship</p>
+              <p class="font-body text-body-sm text-muted-foreground">Slug: /dien-thoai • 86 sản phẩm</p>
+            </div>
+            <button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm cursor-pointer">Sửa</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-border">
+          <span class="font-label text-label-md text-foreground block mb-2">Thương hiệu chính hãng đang bật</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Apple</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Samsung</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">ASUS ROG</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Lenovo</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Anker</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Create Voucher & Active Vouchers -->
+      <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-foreground">Tạo mã giảm giá (Voucher)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-foreground">Mã Voucher</span>
+            <input type="text" placeholder="VD: TECH2026" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md uppercase">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-foreground">Mức giảm (VNĐ hoặc %)</span>
+            <input type="text" placeholder="1.500.000₫" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md tabular-nums">
+          </label>
+        </div>
+        <button type="button" class="w-full py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md cursor-pointer">Phát hành Voucher</button>
+
+        <div class="pt-3 border-t border-border flex flex-col gap-2.5">
+          <span class="font-label text-label-md text-foreground">Voucher đang hoạt động</span>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-foreground">TECH2026</p>
+              <p class="font-body text-body-sm text-muted-foreground tabular-nums">Giảm 1.500.000₫ • Đã dùng 142/500 lượt</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Đang chạy</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>

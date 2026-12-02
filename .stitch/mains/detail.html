@@ -1,0 +1,121 @@
+<main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-10">
+    <!-- Top Product Gallery & Variant Selector -->
+    <section class="bg-card border border-border rounded-xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left Gallery -->
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <div class="relative bg-surface-container-low border border-border rounded-lg overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaV4wR8yS5dS_GcBJ_wXhnaDs0pVUobq8cD5NKC40jEz4_W0br9lQqvWuklEs3zTHO5zxrLstDevWi1guby3gqomgQwH0RGSovWtiuBTwtMsH4VFR7Va4s2S6owjkhMPc3G1FnAeVvf1_i3uuycgVGRwCV-SLkxduVI3DlQ81GN9RzjtkQHX94GUKeVoD04OLFPxixHlZHNUM66hIsp0wKgofVtVPfnrrHqRANz76HWWDIe5GNdkJal-f006CjfIEx5SF8" alt="MacBook Pro 14 M4 Pro" class="w-full h-96 object-cover" data-stitch-original-src="29d7f1edb8c0fa84===../../images/prod_macbook_pro.jpg">
+          <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-card border border-border font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">360</span> Xoay góc 360°
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaV4wR8yS5dS_GcBJ_wXhnaDs0pVUobq8cD5NKC40jEz4_W0br9lQqvWuklEs3zTHO5zxrLstDevWi1guby3gqomgQwH0RGSovWtiuBTwtMsH4VFR7Va4s2S6owjkhMPc3G1FnAeVvf1_i3uuycgVGRwCV-SLkxduVI3DlQ81GN9RzjtkQHX94GUKeVoD04OLFPxixHlZHNUM66hIsp0wKgofVtVPfnrrHqRANz76HWWDIe5GNdkJal-f006CjfIEx5SF8" alt="Góc chính" class="h-20 w-full object-cover rounded-md border-2 border-primary cursor-pointer" data-stitch-original-src="29d7f1edb8c0fa84===../../images/prod_macbook_pro.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYR48uVSHDe5D3pdRmd6eX6DzNuSoZ298OMBJt2J4dyCRmcBMAKM1FnK-hdoLsB9HvjNP2UYJknjc8mrzLrR0OZubVFT-eS6_skcaBb4OeaPttxUc22zoWAPxV2VJ7uwoc79Vt6c9FsGwbjiG8xV2DrM5eEnPBwTKqL5Q7al3ZJZEC3I4iisIW2HgWrR4a51Nuq27R5_6cJIQPMjVMcsKPbwMKMPyd0PwThayWcqIUa1a6wcoUK1PubPrPQvPSTjjo_z6sGxfMfg" alt="Ảnh thực tế" class="h-20 w-full object-cover rounded-md border border-border cursor-pointer" data-stitch-original-src="bb1fc7499f294742===../../images/hero_flagship_devices.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNXrmobWrDgJbLVPELD6KFUHZGvFvuNJ3rgL8_FjHTw4hAKZMMopXqxTpsrHHdm0epLSFwYgilazTAb36mDdnGilgPT6SLCtU4kezwDq9s5ZyWe2j8Wqs9Dnmljk7wzlpbSZEhLZnKTux9L2Bn0464LaGI3ds5nGOYRDunE7CadQPq04r2Dr8LfY13_qcvdb3nDskzSLRDzooN91C1Jn8SHnZt2S5eNI4gN21gkk26IdDH0xPEUq4JYvltlAuPBokYKfGU" alt="Cạnh mỏng" class="h-20 w-full object-cover rounded-md border border-border cursor-pointer" data-stitch-original-src="66d4500c889dde4f===../../images/prod_thinkpad_x1.jpg">
+          <div class="h-20 rounded-md border border-border bg-surface-container-low flex flex-col items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-[24px] text-foreground">play_circle</span>
+            <span class="font-label text-label-sm">Video Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Variant Configurator -->
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Chính hãng Apple VN</span>
+            <span id="skuStockBadge" class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">Còn 14 máy • SKU: MBP14-M4P-24-512</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-foreground">MacBook Pro 14 inch M4 Pro (2026)</h1>
+          <p id="skuPrice" class="font-display text-display-md-mobile lg:text-display-md text-on-accent-container tabular-nums mt-2">49.990.000₫</p>
+        </div>
+
+        <!-- RAM / SSD Selector -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-foreground">Phiên bản RAM &amp; SSD</span>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectSku(&#39;49.990.000₫&#39;,&#39;Còn 14 máy • SKU: MBP14-M4P-24-512&#39;)" class="p-3 rounded-md border-2 border-primary bg-primary-container text-on-primary-container text-left cursor-pointer">
+              <div class="font-title text-title-md">24GB RAM / 512GB SSD</div>
+              <div class="font-body text-body-sm tabular-nums">49.990.000₫</div>
+            </button>
+            <button type="button" onclick="selectSku(&#39;59.490.000₫&#39;,&#39;Còn 5 máy • SKU: MBP14-M4P-48-1TB&#39;)" class="p-3 rounded-md border border-border bg-card text-foreground text-left hover:bg-surface-container-low cursor-pointer">
+              <div class="font-title text-title-md">48GB RAM / 1TB SSD</div>
+              <div class="font-body text-body-sm text-muted-foreground tabular-nums">59.490.000₫</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-foreground">Màu sắc</span>
+          <div class="flex items-center gap-3">
+            <button type="button" class="px-4 py-2 rounded-md border-2 border-primary bg-surface-container-low font-label text-label-md cursor-pointer">Đen Không Gian</button>
+            <button type="button" class="px-4 py-2 rounded-md border border-border bg-card font-label text-label-md hover:bg-surface-container-low cursor-pointer">Bạc (Silver)</button>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="../storefront-checkout/ThanhToan.html" class="flex-1 text-center py-3.5 px-6 rounded-md bg-accent text-on-accent font-label text-label-lg cursor-pointer hover:bg-accent-container transition-colors">Mua ngay (Giao nhanh 2h)</a>
+          <a href="../storefront-cart/GioHang.html" class="flex-1 text-center py-3.5 px-6 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer hover:bg-secondary transition-colors">Thêm vào giỏ hàng</a>
+        </div>
+
+        <!-- Compact Specs Table -->
+        <div class="bg-surface-container-low border border-border rounded-lg p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="font-title text-title-md text-foreground">Thông số kỹ thuật nổi bật</h2>
+            <button id="openSpecsModal" type="button" class="font-label text-label-md text-foreground hover:underline cursor-pointer">Xem bảng đầy đủ</button>
+          </div>
+          <div class="grid grid-cols-2 gap-y-2 text-body-sm">
+            <span class="text-muted-foreground">CPU / GPU</span><span class="font-semibold text-foreground">Apple M4 Pro 12-core / 16-core GPU</span>
+            <span class="text-muted-foreground">Màn hình</span><span class="font-semibold text-foreground">14.2&#34; Liquid Retina XDR 120Hz</span>
+            <span class="text-muted-foreground">Pin &amp; Sạc</span><span class="font-semibold text-foreground">72.4Wh (lên tới 22 giờ) • MagSafe 3</span>
+            <span class="text-muted-foreground">Trọng lượng &amp; Cổng</span><span class="font-semibold text-foreground">1.60 kg • 3x Thunderbolt 5, HDMI, SDXC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Review Summary & Customer Reviews -->
+    <section class="bg-card border border-border rounded-xl p-6 lg:p-8 flex flex-col gap-6">
+      <h2 class="font-headline text-headline-lg text-foreground">Đánh giá từ người mua &amp; Tóm tắt AI</h2>
+      <div class="bg-primary-container border border-border rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-container">auto_awesome</span>
+          <span class="font-title text-title-md text-on-primary-container">AI Review Summary (Tổng hợp từ 128 đánh giá)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-body-md text-on-primary-container">
+          <div>
+            <span class="font-bold">Ưu điểm nổi bật:</span> Hiệu năng compile Xcode/Docker cực nhanh, máy mát và quạt hầu như không ồn; màn hình XDR sáng rõ ngoài trời.
+          </div>
+          <div>
+            <span class="font-bold">Điểm cần cân nhắc:</span> Trọng lượng 1.6kg hơi đầm tay nếu di chuyển nhiều; phiên bản màu Đen dễ bám dấu vân tay nhẹ.
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Tất cả (128)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-border font-label text-label-md cursor-pointer">5 Sao (114)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container-low border border-border font-label text-label-md cursor-pointer">Có hình ảnh thực tế (42)</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="border border-border rounded-lg p-4 bg-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-foreground">Hoàng Anh Tuấn • Đã mua SKU 24GB/512GB</span>
+            <span class="font-label text-label-sm text-on-accent-container">★★★★★</span>
+          </div>
+          <p class="font-body text-body-md text-foreground">Giao hàng siêu nhanh trong 90 phút tại Q1. Check IMEI kích hoạt bảo hành Apple đủ 12 tháng ngay trên web.</p>
+        </article>
+        <article class="border border-border rounded-lg p-4 bg-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-foreground">Nguyễn Thảo Vy • Đã mua SKU 48GB/1TB</span>
+            <span class="font-label text-label-sm text-on-accent-container">★★★★★</span>
+          </div>
+          <p class="font-body text-body-md text-foreground">Render video 4K trên DaVinci Resolve mượt, pin dùng cả ngày ở quán cà phê không cần mang sạc.</p>
+        </article>
+      </div>
+    </section>
+  </main>

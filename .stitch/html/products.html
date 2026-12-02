@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách sản phẩm — Smart Devices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4cc60e64876fd931===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#0F172A',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'background': '#F8FAFC',
+        'foreground': '#0F172A',
+        'on-background': '#0F172A',
+        'card': '#FFFFFF',
+        'card-foreground': '#0F172A',
+        'on-card': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'muted': '#F1F5F9',
+        'muted-foreground': '#475569',
+        'on-muted': '#475569',
+        'border': '#CBD5E1',
+        'outline': '#64748B',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FEE2E2',
+        'on-destructive-container': '#7F1D1D',
+        'ring': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '250ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-foreground font-body antialiased pb-24">
+<div class="min-h-screen flex flex-col">
+
+  <!-- Shared Storefront Header -->
+  <header class="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+      <a href="../storefront-home/TrangChu.html" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">devices</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-foreground leading-none">SmartDevices</span>
+          <span class="font-label text-label-sm text-muted-foreground">CHÍNH HÃNG • GIÁ TỐT</span>
+        </div>
+      </a>
+      <div class="relative flex-1 max-w-xl">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-muted-foreground absolute left-3.5 pointer-events-none">search</span>
+          <input type="search" value="Laptop lập trình RAM 24GB+" class="w-full pl-11 pr-20 py-2.5 rounded-md bg-surface-container-low border border-border font-body text-body-md text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+          <button type="button" class="absolute right-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md cursor-pointer">Tìm</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../storefront-compare/SoSanhCauHinh.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-border bg-card text-foreground font-label text-label-md hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+          <span>So sánh (2)</span>
+        </a>
+        <a href="../storefront-cart/GioHang.html" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+    <!-- AI Smart Search Recommendation Banner -->
+    <div class="bg-primary-container border border-border rounded-lg p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+        </div>
+        <div>
+          <h1 class="font-title text-title-lg text-on-primary-container">Gợi ý thông minh cho: &#34;Laptop lập trình RAM 24GB+&#34;</h1>
+          <p class="font-body text-body-md text-on-primary-container">AI đề xuất ưu tiên chip Apple M4 Pro / Intel Core Ultra 7, RAM tối thiểu 24GB và SSD NVMe tốc độ cao để chạy Docker &amp; IDE mượt mà.</p>
+        </div>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-card text-foreground border border-border font-label text-label-md tabular-nums">Tìm thấy 18 thiết bị phù hợp</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Multi-Tier Filter Sidebar -->
+      <aside class="lg:col-span-3 bg-card border border-border rounded-lg p-5 flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-border">
+          <h2 class="font-headline text-headline-sm text-foreground">Bộ lọc cấu hình</h2>
+          <button type="button" class="font-label text-label-sm text-on-accent-container hover:underline cursor-pointer">Đặt lại</button>
+        </div>
+
+        <!-- Thương hiệu -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-foreground">Thương hiệu</span>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="checkbox" checked class="rounded border-border text-foreground focus:ring-ring"> Apple (6)</label>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="checkbox" checked class="rounded border-border text-foreground focus:ring-ring"> ASUS ROG (4)</label>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="checkbox" class="rounded border-border text-foreground focus:ring-ring"> Lenovo ThinkPad (5)</label>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="checkbox" class="rounded border-border text-foreground focus:ring-ring"> Samsung (3)</label>
+        </div>
+
+        <!-- Khoảng giá -->
+        <div class="flex flex-col gap-2 pt-3 border-t border-border">
+          <span class="font-label text-label-md text-foreground">Khoảng giá</span>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="radio" name="price" class="border-border text-foreground focus:ring-ring"> Dưới 25 triệu</label>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="radio" name="price" checked class="border-border text-foreground focus:ring-ring"> 25 – 50 triệu</label>
+          <label class="flex items-center gap-2 font-body text-body-md cursor-pointer"><input type="radio" name="price" class="border-border text-foreground focus:ring-ring"> Trên 50 triệu</label>
+        </div>
+
+        <!-- CPU & RAM -->
+        <div class="flex flex-col gap-2 pt-3 border-t border-border">
+          <span class="font-label text-label-md text-foreground">Vi xử lý (CPU)</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Apple M4 Pro</span>
+            <span class="px-2.5 py-1 rounded bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Core Ultra 9</span>
+            <span class="px-2.5 py-1 rounded bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Ryzen AI 9</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-border">
+          <span class="font-label text-label-md text-foreground">Dung lượng RAM</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded bg-surface-container text-foreground font-label text-label-sm cursor-pointer">16GB</span>
+            <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">24GB</span>
+            <span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">32GB</span>
+            <span class="px-2.5 py-1 rounded bg-surface-container text-foreground font-label text-label-sm cursor-pointer">64GB</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-border">
+          <span class="font-label text-label-md text-foreground">Ổ cứng &amp; GPU</span>
+          <select class="w-full rounded-md bg-surface-container-low border border-border font-body text-body-sm py-2">
+            <option>SSD 512GB – 1TB NVMe</option>
+            <option>SSD 2TB NVMe</option>
+          </select>
+          <select class="w-full rounded-md bg-surface-container-low border border-border font-body text-body-sm py-2">
+            <option>Tất cả Card đồ họa</option>
+            <option>GPU tích hợp 16–20 nhân</option>
+            <option>NVIDIA RTX 4070 8GB</option>
+          </select>
+          <select class="w-full rounded-md bg-surface-container-low border border-border font-body text-body-sm py-2">
+            <option>Màn hình: 14&#34; – 16&#34;</option>
+            <option>13&#34; – 14&#34; Mỏng nhẹ</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Right Results Area -->
+      <section class="lg:col-span-9 flex flex-col gap-5">
+        <!-- Sort & View Mode Bar -->
+        <div class="bg-card border border-border rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-md text-muted-foreground mr-1">Sắp xếp:</span>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Nổi bật</button>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-surface-container-low border border-border text-foreground font-label text-label-md hover:bg-primary-container cursor-pointer">Giá tăng dần</button>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-surface-container-low border border-border text-foreground font-label text-label-md hover:bg-primary-container cursor-pointer">Giá giảm dần</button>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-surface-container-low border border-border text-foreground font-label text-label-md hover:bg-primary-container cursor-pointer">Mới nhất</button>
+          </div>
+          <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-md border border-border">
+            <button id="gridViewBtn" type="button" aria-label="Chế độ lưới" class="p-1.5 rounded bg-primary text-on-primary cursor-pointer"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+            <button id="listViewBtn" type="button" aria-label="Chế độ danh sách" class="p-1.5 rounded text-foreground hover:bg-card cursor-pointer"><span class="material-symbols-outlined text-[20px]">view_list</span></button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article class="bg-card border border-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaV4wR8yS5dS_GcBJ_wXhnaDs0pVUobq8cD5NKC40jEz4_W0br9lQqvWuklEs3zTHO5zxrLstDevWi1guby3gqomgQwH0RGSovWtiuBTwtMsH4VFR7Va4s2S6owjkhMPc3G1FnAeVvf1_i3uuycgVGRwCV-SLkxduVI3DlQ81GN9RzjtkQHX94GUKeVoD04OLFPxixHlZHNUM66hIsp0wKgofVtVPfnrrHqRANz76HWWDIe5GNdkJal-f006CjfIEx5SF8" alt="MacBook Pro 14 M4 Pro" class="w-full h-44 object-cover rounded-md bg-surface-container-low" data-stitch-original-src="29d7f1edb8c0fa84===../../images/prod_macbook_pro.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Còn 14 máy</span>
+                <span class="font-label text-label-sm text-muted-foreground tabular-nums">4.9 ★ (128)</span>
+              </div>
+              <h3 class="font-title text-title-lg text-foreground">MacBook Pro 14 M4 Pro</h3>
+              <p class="font-body text-body-sm text-muted-foreground">M4 Pro 12-core • 24GB RAM • 512GB SSD • 14.2&#34; XDR 120Hz</p>
+            </div>
+            <div class="flex flex-col gap-2 pt-3 border-t border-border">
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">49.990.000₫</span>
+              <div class="flex gap-2">
+                <a href="../storefront-product-detail/ChiTietSanPham.html" class="flex-1 text-center py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Xem cấu hình</a>
+                <a href="../storefront-compare/SoSanhCauHinh.html" class="px-3 py-2 rounded-md border border-border text-foreground font-label text-label-md hover:bg-surface-container-low cursor-pointer">+ So sánh</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy2uBixuf3KJmALpMsqTtYEraF4xGZHmTWccNdaM0JhkIL8SzXP-Dm_jjrUksPvZj49ULS3Jvg0nhscPFcjd9ahxIX7aJfeASONsSty5RXMeTAtqRp2h0Rzc4hY4XBOBOjT9QdVH_xlMGd_R-BGLDmpLbyVt3eThnv-RJSS-xLfSAqJBsqnkw7tzbf74qyq1naUHrfqZIO59KHCBOEEBhPRXY6Aox26De9oYgoqdceYoSPM9gksWTfwdX1hu_5Um73OocKCQE" alt="ASUS ROG Zephyrus G16" class="w-full h-44 object-cover rounded-md bg-surface-container-low" data-stitch-original-src="3c6bcd8f5f91d7e5===../../images/prod_gaming_laptop.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Flash Sale</span>
+                <span class="font-label text-label-sm text-muted-foreground tabular-nums">4.8 ★ (84)</span>
+              </div>
+              <h3 class="font-title text-title-lg text-foreground">ROG Zephyrus G16 OLED</h3>
+              <p class="font-body text-body-sm text-muted-foreground">Core Ultra 9 • 32GB RAM • RTX 4070 8GB • 1TB SSD</p>
+            </div>
+            <div class="flex flex-col gap-2 pt-3 border-t border-border">
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">45.490.000₫</span>
+              <div class="flex gap-2">
+                <a href="../storefront-product-detail/ChiTietSanPham.html" class="flex-1 text-center py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Xem cấu hình</a>
+                <a href="../storefront-compare/SoSanhCauHinh.html" class="px-3 py-2 rounded-md border border-border text-foreground font-label text-label-md hover:bg-surface-container-low cursor-pointer">+ So sánh</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNXrmobWrDgJbLVPELD6KFUHZGvFvuNJ3rgL8_FjHTw4hAKZMMopXqxTpsrHHdm0epLSFwYgilazTAb36mDdnGilgPT6SLCtU4kezwDq9s5ZyWe2j8Wqs9Dnmljk7wzlpbSZEhLZnKTux9L2Bn0464LaGI3ds5nGOYRDunE7CadQPq04r2Dr8LfY13_qcvdb3nDskzSLRDzooN91C1Jn8SHnZt2S5eNI4gN21gkk26IdDH0xPEUq4JYvltlAuPBokYKfGU" alt="ThinkPad X1 Carbon Gen 12" class="w-full h-44 object-cover rounded-md bg-surface-container-low" data-stitch-original-src="66d4500c889dde4f===../../images/prod_thinkpad_x1.jpg">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Còn 7 máy</span>
+                <span class="font-label text-label-sm text-muted-foreground tabular-nums">4.9 ★ (52)</span>
+              </div>
+              <h3 class="font-title text-title-lg text-foreground">ThinkPad X1 Carbon Gen 12</h3>
+              <p class="font-body text-body-sm text-muted-foreground">Core Ultra 7 • 32GB RAM • 1TB SSD • 14&#34; 2.8K OLED</p>
+            </div>
+            <div class="flex flex-col gap-2 pt-3 border-t border-border">
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">44.990.000₫</span>
+              <div class="flex gap-2">
+                <a href="../storefront-product-detail/ChiTietSanPham.html" class="flex-1 text-center py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Xem cấu hình</a>
+                <a href="../storefront-compare/SoSanhCauHinh.html" class="px-3 py-2 rounded-md border border-border text-foreground font-label text-label-md hover:bg-surface-container-low cursor-pointer">+ So sánh</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating AI Button -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-accent text-on-accent shadow-lg font-label text-label-lg cursor-pointer">
+      <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+      <span>Tư vấn AI</span>
+    </button>
+  </div>
+</div>
+<script>
+  const gridBtn = document.getElementById('gridViewBtn');
+  const listBtn = document.getElementById('listViewBtn');
+  const grid = document.getElementById('productGrid');
+  if (gridBtn && listBtn && grid) {
+    listBtn.addEventListener('click', () => {
+      grid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-3');
+      grid.classList.add('grid-cols-1');
+    });
+    gridBtn.addEventListener('click', () => {
+      grid.classList.add('sm:grid-cols-2', 'lg:grid-cols-3');
+    });
+  }
+</script>
+
+
+</body></html>

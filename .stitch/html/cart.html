@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng — Smart Devices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4cc60e64876fd931===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#0F172A',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'background': '#F8FAFC',
+        'foreground': '#0F172A',
+        'on-background': '#0F172A',
+        'card': '#FFFFFF',
+        'card-foreground': '#0F172A',
+        'on-card': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'muted': '#F1F5F9',
+        'muted-foreground': '#475569',
+        'on-muted': '#475569',
+        'border': '#CBD5E1',
+        'outline': '#64748B',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FEE2E2',
+        'on-destructive-container': '#7F1D1D',
+        'ring': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '250ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-foreground font-body antialiased">
+<div class="min-h-screen flex flex-col">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+      <a href="../storefront-home/TrangChu.html" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">devices</span>
+        </div>
+        <span class="font-headline text-headline-sm text-foreground">SmartDevices</span>
+      </a>
+      <span class="font-headline text-headline-md text-foreground">Giỏ hàng của bạn (2)</span>
+      <a href="../storefront-products/DanhSachSanPham.html" class="font-label text-label-md text-foreground hover:underline cursor-pointer">Tiếp tục mua sắm</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Cart Items -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        <!-- Item 1 -->
+        <article class="bg-card border border-border rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaV4wR8yS5dS_GcBJ_wXhnaDs0pVUobq8cD5NKC40jEz4_W0br9lQqvWuklEs3zTHO5zxrLstDevWi1guby3gqomgQwH0RGSovWtiuBTwtMsH4VFR7Va4s2S6owjkhMPc3G1FnAeVvf1_i3uuycgVGRwCV-SLkxduVI3DlQ81GN9RzjtkQHX94GUKeVoD04OLFPxixHlZHNUM66hIsp0wKgofVtVPfnrrHqRANz76HWWDIe5GNdkJal-f006CjfIEx5SF8" alt="MacBook Pro 14 M4 Pro" class="w-24 h-24 rounded-md object-cover border border-border bg-surface-container-low shrink-0" data-stitch-original-src="29d7f1edb8c0fa84===../../images/prod_macbook_pro.jpg">
+          <div class="flex-1 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="font-title text-title-lg text-foreground">MacBook Pro 14 M4 Pro (2026)</h2>
+                <span class="font-body text-body-sm text-muted-foreground">SKU: MBP14-M4P-24-512 • Bảo hành Apple VN 12 tháng</span>
+              </div>
+              <button type="button" aria-label="Xóa sản phẩm" class="text-muted-foreground hover:text-destructive cursor-pointer">
+                <span class="material-symbols-outlined text-[20px]">delete</span>
+              </button>
+            </div>
+            <!-- Quick Config Switcher -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <select class="rounded-md bg-surface-container-low border border-border font-body text-body-sm py-1.5 px-3">
+                <option selected>24GB RAM / 512GB SSD</option>
+                <option>48GB RAM / 1TB SSD (+9.500.000₫)</option>
+              </select>
+              <select class="rounded-md bg-surface-container-low border border-border font-body text-body-sm py-1.5 px-3">
+                <option selected>Đen Không Gian</option>
+                <option>Bạc (Silver)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="inline-flex items-center border border-border rounded-md bg-surface-container-low">
+                <button type="button" class="px-3 py-1 font-label text-label-lg cursor-pointer">-</button>
+                <span class="px-3 py-1 font-label text-label-md tabular-nums">1</span>
+                <button type="button" class="px-3 py-1 font-label text-label-lg cursor-pointer">+</button>
+              </div>
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">49.990.000₫</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="bg-card border border-border rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1B6yA1Csb98g3euZYT8hItqkGumZZ6jeIr6j12EVA2SPiOX7DYMG2TK2jkQQ8U2TBgxwBclhETzPwxRRM5Agm-3eTMx5Wr3FwRdH_JB40gd-RV2cRuRdkFKTtvOdkPbYMskiQ7Ir5g5QfJhY1wwwIB2YTSCQh4CkicBXMIgdfJf2BqLpLpKQ-iFCn-swPEvbMsEAxvNkcivjiT4xZQDoLX_0oYKSKXD1NaLuHCnqLvkJ77wTICLzwF9fh4QaZZQOZYdr2" alt="Apple AirPods Max USB-C" class="w-24 h-24 rounded-md object-cover border border-border bg-surface-container-low shrink-0" data-stitch-original-src="24b9c691f487ba60===../../images/prod_airpods_max.jpg">
+          <div class="flex-1 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="font-title text-title-lg text-foreground">Apple AirPods Max USB-C</h2>
+                <span class="font-body text-body-sm text-muted-foreground">SKU: APM-USBC-SAGE • Flash Sale -14%</span>
+              </div>
+              <button type="button" aria-label="Xóa sản phẩm" class="text-muted-foreground hover:text-destructive cursor-pointer">
+                <span class="material-symbols-outlined text-[20px]">delete</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <select class="rounded-md bg-surface-container-low border border-border font-body text-body-sm py-1.5 px-3">
+                <option selected>Xanh Rêu (Sage)</option>
+                <option>Đêm Thẳm (Midnight)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="inline-flex items-center border border-border rounded-md bg-surface-container-low">
+                <button type="button" class="px-3 py-1 font-label text-label-lg cursor-pointer">-</button>
+                <span class="px-3 py-1 font-label text-label-md tabular-nums">1</span>
+                <button type="button" class="px-3 py-1 font-label text-label-lg cursor-pointer">+</button>
+              </div>
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">12.490.000₫</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Order Summary & Voucher -->
+      <aside class="lg:col-span-4 bg-card border border-border rounded-xl p-6 flex flex-col gap-5 sticky top-24">
+        <h2 class="font-headline text-headline-md text-foreground">Tóm tắt đơn hàng</h2>
+
+        <!-- Voucher Input -->
+        <div class="flex flex-col gap-2">
+          <label class="font-label text-label-md text-foreground">Mã giảm giá (Voucher)</label>
+          <div class="flex gap-2">
+            <input type="text" value="TECH2026" placeholder="Nhập mã ưu đãi..." class="flex-1 px-3 py-2 rounded-md bg-surface-container-low border border-border font-body text-body-md focus:outline-none focus:ring-2 focus:ring-ring">
+            <button type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Áp dụng</button>
+          </div>
+          <span class="font-body text-body-sm text-foreground flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]">check_circle</span> Đã áp dụng TECH2026 (-1.500.000₫)
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-4 border-t border-border font-body text-body-md">
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Tạm tính (2 sản phẩm)</span>
+            <span class="tabular-nums font-semibold">62.480.000₫</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Giảm giá Voucher</span>
+            <span class="tabular-nums text-foreground font-semibold">-1.500.000₫</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-muted-foreground">Phí vận chuyển hỏa tốc</span>
+            <span class="font-semibold text-foreground">Miễn phí</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-3 border-t border-border">
+            <span class="font-title text-title-lg text-foreground">Tổng thanh toán</span>
+            <span class="font-headline text-headline-lg text-on-accent-container tabular-nums">60.980.000₫</span>
+          </div>
+        </div>
+
+        <a href="../storefront-checkout/ThanhToan.html" class="w-full text-center py-3.5 px-6 rounded-md bg-accent text-on-accent font-label text-label-lg cursor-pointer hover:bg-accent-container transition-colors">
+          Tiến hành thanh toán
+        </a>
+      </aside>
+    </div>
+  </main>
+</div>
+
+
+</body></html>

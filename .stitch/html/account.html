@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản cá nhân — Smart Devices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4cc60e64876fd931===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#0F172A',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'background': '#F8FAFC',
+        'foreground': '#0F172A',
+        'on-background': '#0F172A',
+        'card': '#FFFFFF',
+        'card-foreground': '#0F172A',
+        'on-card': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'muted': '#F1F5F9',
+        'muted-foreground': '#475569',
+        'on-muted': '#475569',
+        'border': '#CBD5E1',
+        'outline': '#64748B',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FEE2E2',
+        'on-destructive-container': '#7F1D1D',
+        'ring': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '250ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-foreground font-body antialiased">
+<div class="min-h-screen flex flex-col">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+      <a href="../storefront-home/TrangChu.html" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">devices</span>
+        </div>
+        <span class="font-headline text-headline-sm text-foreground">SmartDevices</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="../storefront-cart/GioHang.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          <span class="tabular-nums">Giỏ hàng (2)</span>
+        </a>
+        <a href="../storefront-auth/DangNhapDangKy.html" class="px-3.5 py-2 rounded-md border border-border font-label text-label-md hover:bg-surface-container-low cursor-pointer">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Profile & Address Book -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <section class="bg-card border border-border rounded-xl p-6 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">MT</div>
+          <div>
+            <h1 class="font-headline text-headline-md text-foreground">Nguyễn Minh Tuấn</h1>
+            <p class="font-body text-body-sm text-muted-foreground">tuan.nguyen@gmail.com • 0908 456 789</p>
+            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Thành viên VIP Emerald</span>
+          </div>
+        </section>
+
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-foreground">Sổ địa chỉ</h2>
+            <button type="button" class="font-label text-label-md text-foreground hover:underline cursor-pointer">+ Thêm mới</button>
+          </div>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border">
+            <span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">Mặc định</span>
+            <p class="font-body text-body-md text-foreground mt-1.5">128 Nguyễn Huệ, P. Bến Nghé, Q.1, TP.HCM</p>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Orders, Warranty & Wishlist -->
+      <div class="lg:col-span-8 flex flex-col gap-8">
+        <!-- Order History -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-md text-foreground">Lịch sử đơn hàng</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">Tất cả</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Chờ xác nhận</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Đang giao</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Hoàn thành</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container text-foreground font-label text-label-sm cursor-pointer">Đã hủy</span>
+            </div>
+          </div>
+
+          <div class="border border-border rounded-lg p-4 bg-surface-container-low flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border">
+              <span class="font-title text-title-md text-foreground tabular-nums">Đơn #SD-2026-8841 • 01/12/2026</span>
+              <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Đang giao • Vận đơn GHN-89214</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9a1SCP_0hgAbmvmMgFHNroBDh5TWmCXxE5cUVL1jYrA0AhD6z2F9rAkJCOdjXWd5o6Etg1HJ3_YLLLJCAlcFillgdIycHZVBCMQ9xOpANx6gxZXpb9vCcFuEBv_brqX-NOim1C3LRxh38n8iySZn4xNllXtTqaN6AOCj7F3D8YljkwvVD7NrJeGF83bpEHFqLZ0kBZs8IZqytr3xSRrtlZwZcveNcTElH18vAhHttocIFOTmSDTSrdvSpI6AR_Z6w3fV2NpQ" alt="iPhone 16 Pro Max" class="w-12 h-12 rounded object-cover border border-border" data-stitch-original-src="1bd58c0e033eaa0f===../../images/prod_iphone_16_pro.jpg">
+                <div>
+                  <p class="font-title text-title-md text-foreground">iPhone 16 Pro Max 256GB Titan Sa Mạc</p>
+                  <p class="font-body text-body-sm text-muted-foreground">IMEI xuất kho: 358910442190841</p>
+                </div>
+              </div>
+              <span class="font-headline text-headline-sm text-on-accent-container tabular-nums">31.990.000₫</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Electronic Warranty by IMEI / Serial -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-foreground">Bảo hành điện tử theo IMEI / Serial</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border font-label text-label-md text-muted-foreground">
+                  <th class="py-2.5 pr-4">Thiết bị</th>
+                  <th class="py-2.5 pr-4">IMEI / Serial</th>
+                  <th class="py-2.5 pr-4">Hạn bảo hành</th>
+                  <th class="py-2.5">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-md">
+                <tr>
+                  <td class="py-3 pr-4 font-semibold">MacBook Pro 14 M4 Pro</td>
+                  <td class="py-3 pr-4 tabular-nums">C02ZN1X9MD6R</td>
+                  <td class="py-3 pr-4 tabular-nums">15/11/2027</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Còn hiệu lực</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-semibold">iPhone 16 Pro Max 256GB</td>
+                  <td class="py-3 pr-4 tabular-nums">358910442190841</td>
+                  <td class="py-3 pr-4 tabular-nums">01/12/2027</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Đã kích hoạt</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Wishlist -->
+        <section class="bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-foreground">Sản phẩm yêu thích (Wishlist)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="border border-border rounded-lg p-4 bg-surface-container-low flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVDSB5JjMbfs81FDoJZGvXsRoRYaCNPM6ZYRGHm7GW_IRb-sKN2xzqRrB0Uj1rqnhNU25N1xuhYi0-yb-_BKRJG1WvGM1woCFRxH7VVaIETFghvJ2yQJdlv0HlTRhXAtFsrRZs7jJtFJWsKMwDghCKJM4XjGdRU6bTGiESXahuo6P2OtnUABmuiHQgjbr5EOtLBRXrf0O6QgXaBy2T0Mda8xU1PY4VLi9Zctof5BKfrrJiM4nWHOmo9R82Pmdd9hmJ" alt="iPad Pro M4" class="w-16 h-16 rounded object-cover border border-border" data-stitch-original-src="5ecef9f84239cead===../../images/prod_ipad_pro.jpg">
+              <div class="flex-1 min-w-0">
+                <p class="font-title text-title-md text-foreground truncate">iPad Pro M4 13 inch Wi-Fi</p>
+                <p class="font-headline text-headline-sm text-on-accent-container tabular-nums">36.490.000₫</p>
+              </div>
+              <a href="../storefront-product-detail/ChiTietSanPham.html" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm cursor-pointer">Xem</a>
+            </div>
+            <div class="border border-border rounded-lg p-4 bg-surface-container-low flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU0Zgm3NtMWPacd55zDoTX0P2StBlFe6GZhhYhCgencRar7wXVBvLFPVE5lLoTcisvB-0HSbtsTRMxEOodVKRLLNKnrHtKH6vTqQM2da4f5U37lBqPJnXqHKltuJgWjtcMJhb9t_-_9Y2TZ4_9VGmypYvjqHqVsNF53NG7O_C-LlqMDTgeGr3_eeHShUoRQwTGfRiAwkk8vnibA7FMownRUrYF4qJnRXCw3ls2jD5xeWazMVP0pRo8n9Z6M5HC4yxDwg" alt="Galaxy S25 Ultra" class="w-16 h-16 rounded object-cover border border-border" data-stitch-original-src="139142d0a5a6d0d4===../../images/prod_galaxy_s25.jpg">
+              <div class="flex-1 min-w-0">
+                <p class="font-title text-title-md text-foreground truncate">Samsung Galaxy S25 Ultra</p>
+                <p class="font-headline text-headline-sm text-on-accent-container tabular-nums">28.990.000₫</p>
+              </div>
+              <a href="../storefront-product-detail/ChiTietSanPham.html" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm cursor-pointer">Xem</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+</body></html>

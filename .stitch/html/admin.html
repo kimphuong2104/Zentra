@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Tổng quan hệ thống — Smart Devices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4cc60e64876fd931===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#0F172A',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'background': '#F8FAFC',
+        'foreground': '#0F172A',
+        'on-background': '#0F172A',
+        'card': '#FFFFFF',
+        'card-foreground': '#0F172A',
+        'on-card': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'muted': '#F1F5F9',
+        'muted-foreground': '#475569',
+        'on-muted': '#475569',
+        'border': '#CBD5E1',
+        'outline': '#64748B',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FEE2E2',
+        'on-destructive-container': '#7F1D1D',
+        'ring': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '250ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-foreground font-body antialiased">
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Persistent Admin Sidebar -->
+  <aside class="w-full lg:w-64 bg-card border-b lg:border-b-0 lg:border-r border-border p-5 flex flex-col justify-between gap-6 shrink-0">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+        </div>
+        <div>
+          <span class="font-headline text-headline-sm text-foreground block leading-none">SmartAdmin</span>
+          <span class="font-label text-label-sm text-muted-foreground">VẬN HÀNH HỆ THỐNG</span>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1.5">
+        <a href="TongQuanHeThong.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span> Tổng quan (/admin)
+        </a>
+        <a href="../admin-products/QuanLySanPham.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span> Sản phẩm &amp; Biến thể
+        </a>
+        <a href="../admin-orders/QuanLyDonHang.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">local_shipping</span> Quản lý đơn hàng
+        </a>
+        <a href="../admin-catalog/QuanLyDanhMucKhuyenMai.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">sell</span> Danh mục &amp; Khuyến mãi
+        </a>
+      </nav>
+    </div>
+    <a href="../storefront-home/TrangChu.html" class="flex items-center gap-2 px-3.5 py-2.5 rounded-md border border-border bg-surface-container-low font-label text-label-md text-foreground hover:bg-primary-container cursor-pointer">
+      <span class="material-symbols-outlined text-[18px]">storefront</span> Xem Storefront
+    </a>
+  </aside>
+
+  <!-- Main Admin Workspace -->
+  <main class="flex-1 p-6 lg:p-8 flex flex-col gap-8">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-foreground">Tổng quan vận hành</h1>
+        <p class="font-body text-body-md text-muted-foreground">Cập nhật theo thời gian thực • Hôm nay 01/12/2026</p>
+      </div>
+      <a href="../admin-products/QuanLySanPham.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">add</span> Nhập thiết bị mới
+      </a>
+    </header>
+
+    <!-- KPI Metric Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <article class="bg-card border border-border rounded-xl p-5 flex flex-col gap-2">
+        <span class="font-label text-label-md text-muted-foreground">Doanh thu hôm nay</span>
+        <span class="font-headline text-headline-lg text-foreground tabular-nums">482.500.000₫</span>
+        <span class="font-label text-label-sm text-foreground tabular-nums">+14.2% so với hôm qua</span>
+      </article>
+      <article class="bg-card border border-border rounded-xl p-5 flex flex-col gap-2">
+        <span class="font-label text-label-md text-muted-foreground">Doanh thu tháng 12</span>
+        <span class="font-headline text-headline-lg text-foreground tabular-nums">6.840.200.000₫</span>
+        <span class="font-label text-label-sm text-foreground tabular-nums">Đạt 78% mục tiêu tháng</span>
+      </article>
+      <article class="bg-card border border-border rounded-xl p-5 flex flex-col gap-2">
+        <span class="font-label text-label-md text-muted-foreground">Đơn hàng mới cần xử lý</span>
+        <span class="font-headline text-headline-lg text-on-accent-container tabular-nums">24 đơn</span>
+        <span class="font-label text-label-sm text-on-accent-container tabular-nums">6 đơn giao hỏa tốc 2h</span>
+      </article>
+      <article class="bg-card border border-border rounded-xl p-5 flex flex-col gap-2">
+        <span class="font-label text-label-md text-muted-foreground">SKU sắp hết hàng (&lt;5 máy)</span>
+        <span class="font-headline text-headline-lg text-destructive tabular-nums">7 SKU</span>
+        <span class="font-label text-label-sm text-destructive">Cần nhập thêm MacBook M4 Pro 48GB</span>
+      </article>
+    </section>
+
+    <!-- Revenue Chart & Urgent Orders -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <!-- Revenue Bar Chart -->
+      <section class="xl:col-span-7 bg-card border border-border rounded-xl p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-foreground">Biểu đồ doanh thu 7 ngày qua</h2>
+          <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Đơn vị: Triệu VNĐ</span>
+        </div>
+        <div class="h-60 flex items-end justify-between gap-3 pt-6 border-b border-border pb-2">
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">310</span>
+            <div class="w-full bg-secondary rounded-t-md h-3/5"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">285</span>
+            <div class="w-full bg-secondary rounded-t-md h-1/2"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">410</span>
+            <div class="w-full bg-primary rounded-t-md h-3/4"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">390</span>
+            <div class="w-full bg-primary rounded-t-md h-2/3"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">445</span>
+            <div class="w-full bg-primary rounded-t-md h-4/5"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm tabular-nums">422</span>
+            <div class="w-full bg-primary rounded-t-md h-3/4"></div>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-label text-label-sm text-on-accent-container font-bold tabular-nums">482</span>
+            <div class="w-full bg-accent rounded-t-md h-5/6"></div>
+          </div>
+        </div>
+        <div class="flex justify-between font-label text-label-sm text-muted-foreground px-2">
+          <span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span><span>Hôm nay</span>
+        </div>
+      </section>
+
+      <!-- Urgent Orders List -->
+      <section class="xl:col-span-5 bg-card border border-border rounded-xl p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-foreground">Đơn hàng cần xử lý gấp</h2>
+          <a href="../admin-orders/QuanLyDonHang.html" class="font-label text-label-md text-foreground hover:underline">Xem tất cả</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border flex items-center justify-between gap-3">
+            <div>
+              <p class="font-title text-title-md text-foreground tabular-nums">#SD-2026-8842 • Nguyễn Minh Tuấn</p>
+              <p class="font-body text-body-sm text-muted-foreground">MacBook Pro 14 M4 Pro • Đã thanh toán VietQR</p>
+            </div>
+            <a href="../admin-orders/QuanLyDonHang.html" class="px-3 py-1.5 rounded-md bg-accent text-on-accent font-label text-label-sm shrink-0 cursor-pointer">Gán IMEI</a>
+          </div>
+          <div class="p-3.5 rounded-lg bg-surface-container-low border border-border flex items-center justify-between gap-3">
+            <div>
+              <p class="font-title text-title-md text-foreground tabular-nums">#SD-2026-8840 • Lê Hoàng Phúc</p>
+              <p class="font-body text-body-sm text-muted-foreground">Galaxy S25 Ultra 512GB • Hỏa tốc 2h</p>
+            </div>
+            <a href="../admin-orders/QuanLyDonHang.html" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm shrink-0 cursor-pointer">Duyệt đơn</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+</body></html>

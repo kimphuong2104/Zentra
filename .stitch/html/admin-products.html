@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Quản lý sản phẩm &amp; Biến thể — Smart Devices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4cc60e64876fd931===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#0F172A',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'background': '#F8FAFC',
+        'foreground': '#0F172A',
+        'on-background': '#0F172A',
+        'card': '#FFFFFF',
+        'card-foreground': '#0F172A',
+        'on-card': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'muted': '#F1F5F9',
+        'muted-foreground': '#475569',
+        'on-muted': '#475569',
+        'border': '#CBD5E1',
+        'outline': '#64748B',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'destructive-container': '#FEE2E2',
+        'on-destructive-container': '#7F1D1D',
+        'ring': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-hover': '250ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-foreground font-body antialiased">
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Persistent Admin Sidebar -->
+  <aside class="w-full lg:w-64 bg-card border-b lg:border-b-0 lg:border-r border-border p-5 flex flex-col justify-between gap-6 shrink-0">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+        </div>
+        <div>
+          <span class="font-headline text-headline-sm text-foreground block leading-none">SmartAdmin</span>
+          <span class="font-label text-label-sm text-muted-foreground">VẬN HÀNH HỆ THỐNG</span>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-1.5">
+        <a href="../admin-overview/TongQuanHeThong.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span> Tổng quan (/admin)
+        </a>
+        <a href="QuanLySanPham.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span> Sản phẩm &amp; Biến thể
+        </a>
+        <a href="../admin-orders/QuanLyDonHang.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">local_shipping</span> Quản lý đơn hàng
+        </a>
+        <a href="../admin-catalog/QuanLyDanhMucKhuyenMai.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-foreground hover:bg-surface-container-low font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">sell</span> Danh mục &amp; Khuyến mãi
+        </a>
+      </nav>
+    </div>
+    <a href="../storefront-home/TrangChu.html" class="flex items-center gap-2 px-3.5 py-2.5 rounded-md border border-border bg-surface-container-low font-label text-label-md text-foreground hover:bg-primary-container cursor-pointer">
+      <span class="material-symbols-outlined text-[18px]">storefront</span> Xem Storefront
+    </a>
+  </aside>
+
+  <main class="flex-1 p-6 lg:p-8 flex flex-col gap-6">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-foreground">Quản lý sản phẩm &amp; Biến thể SKU</h1>
+        <p class="font-body text-body-md text-muted-foreground">Quản lý cấu hình RAM/SSD/Màu sắc và tồn kho thực tế theo từng phiên bản</p>
+      </div>
+      <button id="toggleNewProductBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">add</span> Tạo sản phẩm &amp; Ma trận biến thể
+      </button>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="bg-card border border-border rounded-xl p-4 flex flex-wrap items-center gap-3">
+      <input type="search" placeholder="Tìm theo tên máy, mã SKU..." class="flex-1 min-w-[220px] rounded-md bg-surface-container-low border border-border px-3.5 py-2 font-body text-body-md">
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Tất cả danh mục</option>
+        <option>Laptop</option>
+        <option>Điện thoại</option>
+        <option>Tablet</option>
+      </select>
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Tất cả thương hiệu</option>
+        <option>Apple</option>
+        <option>Samsung</option>
+        <option>ASUS ROG</option>
+      </select>
+    </div>
+
+    <!-- Product Table -->
+    <section class="bg-card border border-border rounded-xl overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[760px]">
+        <thead>
+          <tr class="bg-surface-container-low border-b border-border font-label text-label-md text-muted-foreground">
+            <th class="p-4">Sản phẩm</th>
+            <th class="p-4">Danh mục / Hãng</th>
+            <th class="p-4">Số biến thể SKU</th>
+            <th class="p-4">Giá từ</th>
+            <th class="p-4">Tổng tồn kho</th>
+            <th class="p-4 text-right">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border font-body text-body-md">
+          <tr>
+            <td class="p-4 font-semibold">MacBook Pro 14 M4 Pro (2026)</td>
+            <td class="p-4">Laptop • Apple</td>
+            <td class="p-4 tabular-nums">4 phiên bản (24GB/48GB)</td>
+            <td class="p-4 font-semibold text-on-accent-container tabular-nums">49.990.000₫</td>
+            <td class="p-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">19 máy</span></td>
+            <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Sửa biến thể</button></td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold">iPhone 16 Pro Max</td>
+            <td class="p-4">Điện thoại • Apple</td>
+            <td class="p-4 tabular-nums">6 phiên bản (256GB–1TB)</td>
+            <td class="p-4 font-semibold text-on-accent-container tabular-nums">31.990.000₫</td>
+            <td class="p-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">42 máy</span></td>
+            <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Sửa biến thể</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Dynamic Specs & Variant Matrix Builder (/admin/products/new) -->
+    <section id="variantMatrixBuilder" class="bg-card border border-border rounded-xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h2 class="font-headline text-headline-md text-foreground">Tạo mới / Chỉnh sửa thông số động &amp; Ma trận biến thể (/admin/products/new)</h2>
+        <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">4 SKU được sinh tự động</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Tên sản phẩm</span>
+          <input type="text" value="MacBook Air 15 M4 (2026)" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Thông số CPU (Động)</span>
+          <input type="text" value="Apple M4 10-core" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Màn hình &amp; Pin (Động)</span>
+          <input type="text" value="15.3&#34; Liquid Retina • 18 giờ" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+      </div>
+
+      <div class="overflow-x-auto border border-border rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-border font-label text-label-md text-muted-foreground">
+              <th class="p-3">Mã SKU</th>
+              <th class="p-3">Biến thể (RAM / SSD / Màu)</th>
+              <th class="p-3">Giá bán (VNĐ)</th>
+              <th class="p-3">Tồn kho</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-body text-body-sm">
+            <tr>
+              <td class="p-3 tabular-nums font-semibold">MBA15-M4-16-256-MID</td>
+              <td class="p-3">16GB / 256GB / Đêm Thẳm</td>
+              <td class="p-3"><input type="text" value="32.990.000" class="w-36 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+              <td class="p-3"><input type="number" value="15" class="w-20 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+            </tr>
+            <tr>
+              <td class="p-3 tabular-nums font-semibold">MBA15-M4-24-512-SLV</td>
+              <td class="p-3">24GB / 512GB / Bạc</td>
+              <td class="p-3"><input type="text" value="38.490.000" class="w-36 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+              <td class="p-3"><input type="number" value="8" class="w-20 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button type="button" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Lưu sản phẩm &amp; 4 SKU</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+
+</body></html>

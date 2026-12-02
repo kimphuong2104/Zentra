@@ -1,0 +1,115 @@
+<main class="flex-1 p-6 lg:p-8 flex flex-col gap-6">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-foreground">Quản lý sản phẩm &amp; Biến thể SKU</h1>
+        <p class="font-body text-body-md text-muted-foreground">Quản lý cấu hình RAM/SSD/Màu sắc và tồn kho thực tế theo từng phiên bản</p>
+      </div>
+      <button id="toggleNewProductBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">add</span> Tạo sản phẩm &amp; Ma trận biến thể
+      </button>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="bg-card border border-border rounded-xl p-4 flex flex-wrap items-center gap-3">
+      <input type="search" placeholder="Tìm theo tên máy, mã SKU..." class="flex-1 min-w-[220px] rounded-md bg-surface-container-low border border-border px-3.5 py-2 font-body text-body-md">
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Tất cả danh mục</option>
+        <option>Laptop</option>
+        <option>Điện thoại</option>
+        <option>Tablet</option>
+      </select>
+      <select class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        <option>Tất cả thương hiệu</option>
+        <option>Apple</option>
+        <option>Samsung</option>
+        <option>ASUS ROG</option>
+      </select>
+    </div>
+
+    <!-- Product Table -->
+    <section class="bg-card border border-border rounded-xl overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[760px]">
+        <thead>
+          <tr class="bg-surface-container-low border-b border-border font-label text-label-md text-muted-foreground">
+            <th class="p-4">Sản phẩm</th>
+            <th class="p-4">Danh mục / Hãng</th>
+            <th class="p-4">Số biến thể SKU</th>
+            <th class="p-4">Giá từ</th>
+            <th class="p-4">Tổng tồn kho</th>
+            <th class="p-4 text-right">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border font-body text-body-md">
+          <tr>
+            <td class="p-4 font-semibold">MacBook Pro 14 M4 Pro (2026)</td>
+            <td class="p-4">Laptop • Apple</td>
+            <td class="p-4 tabular-nums">4 phiên bản (24GB/48GB)</td>
+            <td class="p-4 font-semibold text-on-accent-container tabular-nums">49.990.000₫</td>
+            <td class="p-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">19 máy</span></td>
+            <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Sửa biến thể</button></td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold">iPhone 16 Pro Max</td>
+            <td class="p-4">Điện thoại • Apple</td>
+            <td class="p-4 tabular-nums">6 phiên bản (256GB–1TB)</td>
+            <td class="p-4 font-semibold text-on-accent-container tabular-nums">31.990.000₫</td>
+            <td class="p-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">42 máy</span></td>
+            <td class="p-4 text-right"><button type="button" class="px-3 py-1 rounded border border-border font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Sửa biến thể</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Dynamic Specs & Variant Matrix Builder (/admin/products/new) -->
+    <section id="variantMatrixBuilder" class="bg-card border border-border rounded-xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h2 class="font-headline text-headline-md text-foreground">Tạo mới / Chỉnh sửa thông số động &amp; Ma trận biến thể (/admin/products/new)</h2>
+        <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">4 SKU được sinh tự động</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Tên sản phẩm</span>
+          <input type="text" value="MacBook Air 15 M4 (2026)" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Thông số CPU (Động)</span>
+          <input type="text" value="Apple M4 10-core" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Màn hình &amp; Pin (Động)</span>
+          <input type="text" value="15.3&#34; Liquid Retina • 18 giờ" class="rounded-md bg-surface-container-low border border-border px-3 py-2 font-body text-body-md">
+        </label>
+      </div>
+
+      <div class="overflow-x-auto border border-border rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-border font-label text-label-md text-muted-foreground">
+              <th class="p-3">Mã SKU</th>
+              <th class="p-3">Biến thể (RAM / SSD / Màu)</th>
+              <th class="p-3">Giá bán (VNĐ)</th>
+              <th class="p-3">Tồn kho</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-body text-body-sm">
+            <tr>
+              <td class="p-3 tabular-nums font-semibold">MBA15-M4-16-256-MID</td>
+              <td class="p-3">16GB / 256GB / Đêm Thẳm</td>
+              <td class="p-3"><input type="text" value="32.990.000" class="w-36 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+              <td class="p-3"><input type="number" value="15" class="w-20 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+            </tr>
+            <tr>
+              <td class="p-3 tabular-nums font-semibold">MBA15-M4-24-512-SLV</td>
+              <td class="p-3">24GB / 512GB / Bạc</td>
+              <td class="p-3"><input type="text" value="38.490.000" class="w-36 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+              <td class="p-3"><input type="number" value="8" class="w-20 rounded bg-surface-container-low border border-border px-2.5 py-1 tabular-nums"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button type="button" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Lưu sản phẩm &amp; 4 SKU</button>
+      </div>
+    </section>
+  </main>
