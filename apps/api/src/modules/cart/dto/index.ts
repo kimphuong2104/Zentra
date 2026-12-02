@@ -1,2 +1,16 @@
-// DTO của module cart. Chưa định nghĩa lớp dữ liệu.
-export {};
+import { IsInt, IsString, Min } from "class-validator";
+
+export class AddCartItemDto {
+  @IsString()
+  variantId!: string;
+
+  @IsInt()
+  @Min(1)
+  quantity!: number;
+}
+
+export class UpdateCartItemDto {
+  @IsInt()
+  @Min(1)
+  quantity!: number;
+}

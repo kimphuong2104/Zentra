@@ -1,2 +1,1 @@
-// Exception filters dùng chung. Chưa có filter.
-export {};
+export { AllExceptionsFilter } from "./http-exception.filter";

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { CartProvider } from "@/components/store/cart-context";
+import { ToastProvider } from "@/components/store/feedback";
+import { CartProvider } from "@/features/cart/cart-store";
+import { AuthProvider } from "@/stores/auth-store";
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +16,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi">
       <body className="bg-background text-foreground font-body antialiased">
-        <CartProvider>{children}</CartProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <CartProvider>{children}</CartProvider>
+          </AuthProvider>
+        </ToastProvider>
       </body>
     </html>
   );

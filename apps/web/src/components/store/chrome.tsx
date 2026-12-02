@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
-import { SUGGESTIONS } from "@/lib/catalog";
 import { formatVnd } from "@/lib/format";
-import { useCart } from "@/components/store/cart-context";
+import { askAssistant, type RecommendedProduct } from "@/features/ai/api";
+import { listProducts, money } from "@/features/products/api";
+import type { ProductCard } from "@/lib/types";
+import { useCart } from "@/features/cart/cart-store";
+import { useAuth } from "@/stores/auth-store";
 import { Icon, accentBtn, primaryBtn } from "@/components/store/ui";
 
 const MEGA = [
@@ -42,7 +45,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 }
 
 function CartLink({ label }: { label?: string }) {
-  const { count } = useCart();
+  const { cart } = useCart();
+  const count = cart.count;
   return (
     <Link
       href="/cart"
@@ -85,10 +89,21 @@ export function HomeHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const suggestions = SUGGESTIONS.filter((item) => {
-    const haystack = `${item.name} ${item.spec}`.toLowerCase();
-    return haystack.includes(query.trim().toLowerCase());
-  });
+  const [suggestions, setSuggestions] = useState<ProductCard[]>([]);
+
+  useEffect(() => {
+    const keyword = query.trim();
+    if (keyword.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void listProducts({ q: keyword, limit: 5 })
+        .then((result) => setSuggestions(result.data))
+        .catch(() => setSuggestions([]));
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -103,7 +118,8 @@ export function HomeHeader() {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    router.push(query.trim() ? `/products?q=${encodeURIComponent(query.trim())}` : "/products");
+    const keyword = query.trim();
+    router.push(keyword ? `/products?ai=1&q=${encodeURIComponent(keyword)}` : "/products");
   }
 
   return (
@@ -166,12 +182,12 @@ export function HomeHeader() {
                   onClick={() => setSearchOpen(false)}
                   className="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container-low cursor-pointer"
                 >
-                  <img src={item.image} alt="" className="w-12 h-12 rounded object-cover border border-border" />
+                  <img src={item.image?.url} alt="" className="w-12 h-12 rounded object-cover border border-border bg-surface-container-low" />
                   <div className="flex-1 min-w-0">
                     <p className="font-title text-title-md text-foreground truncate">{item.name}</p>
-                    <p className="font-body text-body-sm text-muted-foreground">{item.spec}</p>
+                    <p className="font-body text-body-sm text-muted-foreground truncate">{item.brand.name}</p>
                   </div>
-                  <span className="font-headline text-headline-sm text-on-accent-container tabular-nums">{formatVnd(item.price)}</span>
+                  <span className="font-headline text-headline-sm text-on-accent-container tabular-nums">{formatVnd(money(item.priceFrom))}</span>
                 </Link>
               ))}
             </div>
@@ -204,7 +220,8 @@ export function ProductsHeader({ query, onQuery }: { query: string; onQuery: (va
           className="relative flex-1 min-w-[220px] max-w-xl basis-full lg:basis-auto"
           onSubmit={(event) => {
             event.preventDefault();
-            router.push(query.trim() ? `/products?q=${encodeURIComponent(query.trim())}` : "/products");
+            const keyword = query.trim();
+            router.push(keyword ? `/products?ai=1&q=${encodeURIComponent(keyword)}` : "/products");
           }}
         >
           <div className="relative flex items-center">
@@ -236,7 +253,8 @@ export function ProductsHeader({ query, onQuery }: { query: string; onQuery: (va
 }
 
 export function DetailHeader({ name }: { name: string }) {
-  const { count } = useCart();
+  const { cart } = useCart();
+  const count = cart.count;
   return (
     <header className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
@@ -281,7 +299,8 @@ export function CompareHeader() {
 }
 
 export function CartHeader() {
-  const { count } = useCart();
+  const { cart } = useCart();
+  const count = cart.count;
   return (
     <header className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
@@ -313,7 +332,10 @@ export function CheckoutHeader() {
 }
 
 export function AccountHeader() {
-  const { count } = useCart();
+  const { cart } = useCart();
+  const { logout } = useAuth();
+  const router = useRouter();
+  const count = cart.count;
   return (
     <header className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
@@ -326,9 +348,15 @@ export function AccountHeader() {
             <Icon name="shopping_cart" className="text-[20px]" />
             <span className="tabular-nums">Giỏ hàng ({count})</span>
           </Link>
-          <Link href="/login" className="px-3.5 py-2 rounded-md border border-border font-label text-label-md hover:bg-surface-container-low cursor-pointer">
+          <button
+            type="button"
+            onClick={() => {
+              void logout().then(() => router.push("/login"));
+            }}
+            className="px-3.5 py-2 rounded-md border border-border font-label text-label-md hover:bg-surface-container-low cursor-pointer"
+          >
             Đăng xuất
-          </Link>
+          </button>
         </div>
       </div>
     </header>
@@ -377,30 +405,39 @@ export function Footer() {
   );
 }
 
-const AI_REPLIES: Record<string, string> = {
-  "Laptop code 30–40 triệu":
-    "Trong tầm 30–40 triệu, mình ưu tiên máy RAM từ 16GB, màn OLED và pin trên 12 giờ. iPad Pro M4 (36.490.000₫) hợp sáng tạo; nếu cần bàn phím full, ThinkPad X1 Carbon Gen 12 đang ở 44.990.000₫ và nặng 1.09kg.",
-  "So sánh S25 Ultra vs 16 Pro Max":
-    "Galaxy S25 Ultra 512GB (28.990.000₫) có S Pen và zoom tele. iPhone 16 Pro Max 256GB (31.990.000₫) quay video ổn định hơn và kích hoạt bảo hành Apple VN theo IMEI ngay khi nhận máy. Bạn đang ưu tiên bút cảm ứng hay hệ sinh thái Apple?",
-};
+const AI_PROMPTS = ["Laptop lập trình khoảng 30 triệu", "So sánh iPhone và Galaxy Ultra"];
+
+type ChatLine = { from: "ai" | "user"; text: string; products?: RecommendedProduct[] };
 
 export function AiAssistant() {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const [messages, setMessages] = useState<{ from: "ai" | "user"; text: string }[]>([
+  const [pending, setPending] = useState(false);
+  const [messages, setMessages] = useState<ChatLine[]>([
     {
       from: "ai",
-      text: "Chào bạn! Bạn đang tìm Laptop hay Điện thoại trong tầm giá nào? Mình có thể so sánh cấu hình hoặc kiểm tra tồn kho tại chi nhánh gần nhất.",
+      text: "Chào bạn! Bạn đang tìm Laptop hay Điện thoại trong tầm giá nào? Mình có thể so sánh cấu hình hoặc gợi ý máy đang còn hàng.",
     },
   ]);
 
-  function ask(text: string) {
-    const reply =
-      AI_REPLIES[text] ??
-      "Mình đã ghi nhận câu hỏi. Với nhu cầu này, MacBook Pro 14 M4 Pro (24GB/512GB) và ROG Zephyrus G16 đang còn hàng giao hỏa tốc 2 giờ nội thành.";
-    setMessages((current) => [...current, { from: "user", text }, { from: "ai", text: reply }]);
+  async function ask(text: string) {
+    const history = messages.slice(1).slice(-6).map((message) => ({
+      role: message.from === "user" ? ("user" as const) : ("assistant" as const),
+      content: message.text,
+    }));
+    setMessages((current) => [...current, { from: "user", text }]);
     setDraft("");
     setOpen(true);
+    setPending(true);
+    try {
+      const reply = await askAssistant(text, history);
+      setMessages((current) => [...current, { from: "ai", text: reply.answer, products: reply.recommended_products }]);
+    } catch (reason) {
+      const detail = reason instanceof Error ? reason.message : "Trợ lý đang bận, bạn thử lại giúp mình.";
+      setMessages((current) => [...current, { from: "ai", text: detail }]);
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -416,22 +453,42 @@ export function AiAssistant() {
               <Icon name="close" className="text-[18px]" />
             </button>
           </div>
-          <div className="p-4 flex flex-col gap-3 max-h-72 overflow-y-auto bg-surface-container-low">
+          <div className="p-4 flex flex-col gap-3 max-h-96 overflow-y-auto bg-surface-container-low">
             {messages.map((message, index) => (
               <div
                 key={`${message.from}-${index}`}
                 className={`rounded-lg p-3 font-body text-body-sm ${message.from === "ai" ? "bg-card border border-border text-foreground" : "bg-primary-container text-on-primary-container self-end"}`}
               >
-                {message.text}
+                <p className="whitespace-pre-wrap">{message.text}</p>
+                {message.products && message.products.length > 0 ? (
+                  <div className="mt-2 flex flex-col gap-2">
+                    {message.products.map((product) => (
+                      <Link key={product.id} href={`/products/${product.slug}`} className="rounded-md border border-border bg-surface-container-low p-2 flex flex-col gap-1">
+                        <span className="font-label text-label-sm text-muted-foreground">{product.brand}</span>
+                        <span className="font-title text-title-md text-foreground">{product.name}</span>
+                        <span className="font-headline text-headline-sm text-on-accent-container tabular-nums">
+                          {product.priceFrom != null ? formatVnd(product.priceFrom) : "Đang cập nhật giá"}
+                        </span>
+                        {product.highlightSpecs.length > 0 ? (
+                          <span className="font-body text-body-sm text-muted-foreground">{product.highlightSpecs.join(" · ")}</span>
+                        ) : null}
+                        <span>{product.reason}</span>
+                        <span className="font-label text-label-sm text-primary">Xem chi tiết</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ))}
+            {pending ? <p className="font-body text-body-sm text-muted-foreground">Đang đối chiếu sản phẩm còn hàng…</p> : null}
             <div className="flex flex-wrap gap-1.5">
-              {Object.keys(AI_REPLIES).map((prompt) => (
+              {AI_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
+                  disabled={pending}
                   onClick={() => ask(prompt)}
-                  className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm cursor-pointer"
+                  className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm cursor-pointer disabled:opacity-60"
                 >
                   {prompt}
                 </button>
@@ -442,17 +499,18 @@ export function AiAssistant() {
             className="p-3 border-t border-border bg-card flex items-center gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              if (draft.trim()) ask(draft.trim());
+              if (draft.trim() && !pending) void ask(draft.trim());
             }}
           >
             <input
               type="text"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
+              disabled={pending}
               placeholder="Hỏi AI về cấu hình, tồn kho..."
-              className="flex-1 px-3 py-2 rounded-md bg-surface-container-low border border-border font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="flex-1 px-3 py-2 rounded-md bg-surface-container-low border border-border font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
             />
-            <button type="submit" aria-label="Gửi tin nhắn" className={`p-2 rounded-md ${accentBtn}`}>
+            <button type="submit" aria-label="Gửi tin nhắn" disabled={pending} className={`p-2 rounded-md disabled:opacity-60 ${accentBtn}`}>
               <Icon name="send" className="text-[18px]" />
             </button>
           </form>

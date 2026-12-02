@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RequireAuth } from "@/features/auth/guard";
 import { Icon } from "@/components/store/ui";
 
 const LINKS = [
@@ -14,6 +15,7 @@ const LINKS = [
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
+    <RequireAuth role="ADMIN">
     <div className="min-h-screen flex flex-col lg:flex-row bg-background text-foreground">
       <aside className="w-full lg:w-64 bg-card border-b lg:border-b-0 lg:border-r border-border p-5 flex flex-col justify-between gap-6 shrink-0">
         <div className="flex flex-col gap-6">
@@ -47,5 +49,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="flex-1 min-w-0">{children}</div>
     </div>
+    </RequireAuth>
   );
 }

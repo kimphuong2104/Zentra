@@ -1,2 +1,11 @@
-// Module NestJS users. Người dùng và hồ sơ tài khoản.
-// Khung thư mục — chưa đăng ký controller hay provider.
+import { Module } from "@nestjs/common";
+import { AuthModule } from "../auth/auth.module";
+import { UsersController } from "./users.controller";
+import { UsersService } from "./users.service";
+
+@Module({
+  imports: [AuthModule],
+  controllers: [UsersController],
+  providers: [UsersService],
+})
+export class UsersModule {}

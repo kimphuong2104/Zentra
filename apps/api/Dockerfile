@@ -1,5 +1,4 @@
-# NestJS image. Bootstrap (main.ts) is intentionally absent,
-# so this container typechecks the scaffold and does not listen on HTTP yet.
+# NestJS API. start:dev compiles TypeScript (keeps decorator metadata) and listens on 3001.
 FROM node:22-alpine
 
 WORKDIR /app
